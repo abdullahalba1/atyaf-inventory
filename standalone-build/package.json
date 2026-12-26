@@ -1,16 +1,55 @@
 {
   "name": "atyaf-pos",
   "productName": "نقاط بيع دار أطياف",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "نظام نقاط بيع وإدارة لدار أطياف للنشر",
   "main": "main.js",
   "author": "دار أطياف",
   "scripts": {
     "start": "electron .",
-    "pack:win": "electron-packager . AtyafPOS --platform=win32 --arch=x64 --out=dist --overwrite --asar"
+    "pack:win": "electron-builder --win portable nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "sa.dar.atyaf.pos",
+    "productName": "نقاط بيع دار أطياف",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "img/**",
+      "initial-data.json",
+      "app.ico"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "app.ico",
+      "artifactName": "AtyafPOS-${version}-${arch}-${ext}"
+    },
+    "portable": {
+      "artifactName": "AtyafPOS-portable-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "نقاط بيع دار أطياف",
+      "artifactName": "AtyafPOS-setup-${arch}.${ext}",
+      "installerIcon": "app.ico",
+      "uninstallerIcon": "app.ico",
+      "uninstallDisplayName": "نقاط بيع دار أطياف"
+    }
   },
   "devDependencies": {
     "electron": "^31.0.0",
-    "electron-packager": "^17.1.2"
+    "electron-builder": "^24.13.3",
+    "resedit": "^1.7.2"
   }
 }

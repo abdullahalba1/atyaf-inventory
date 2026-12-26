@@ -6,6 +6,7 @@ function createWindow() {
     width: 1280,
     height: 820,
     title: 'نقاط بيع دار أطياف',
+    icon: path.join(__dirname, 'app.ico'),
     autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,
