@@ -348,8 +348,8 @@ const dots='<span style="color:#9b98a6">................</span>';
 const v_=v=>String(v??'').trim()?esc(v):dots;
 
 const CT={
- sale:{name:'اتفاقية نشر وبيع',title:'اتفاقية نشر و بيع الكتاب تحت التصرف',fs:15.2,
-  f:[['author','اسم المؤلف'],['phone','جوال المؤلف','tel'],['book','اسم الكتاب'],['copies','عدد النسخ'],['share','نسبة الدار %','text','40']]},
+ sale:{name:'اتفاقية نشر وبيع',title:'اتفاقية نشر و بيع الكتاب تحت التصريف',fs:15.2,
+  f:[['author','اسم المؤلف'],['phone','جوال المؤلف','tel'],['book','اسم الكتاب'],['copies','عدد النسخ'],['price','<span>سعر بيع الكتاب (<i class="r" role="img" aria-label="ريال"></i>)</span>'],['share','نسبة الدار %','text','40']]},
  print:{name:'اتفاقية طباعة وتوزيع',title:'اتفاقية طباعة وتوزيع كتاب',fs:12.7,
   f:[['author','اسم الكاتب / المؤلف'],['phone','الجوال','tel'],['email','البريد الإلكتروني','email'],['civil','السجل المدني'],['nat','الجنسية','text','سعودي'],['book','اسم الكتاب'],['price','<span>سعر طباعة الكتاب (<i class="r" role="img" aria-label="ريال"></i>)</span>'],['copies','الكمية (نسخة)'],['size','المقاس','text','A5'],['paper','نوع الورق الداخلي','text','ابيض 70 جم'],['coverp','الغلاف','text','ملون 300ج م'],['sell','سعر البيع للنسخة','text','يتم تحديدها بعد إنجاز الطباعة']]},
  permit:{name:'عقد استخراج الفسح الإعلامي',title:'عقد اتفاق لاستخراج الفسح الإعلامي وطباعة كتاب ونشره',fs:14,
@@ -395,7 +395,7 @@ function contractDoc(c){const k=c.kind,t=CT[k],f=c.f,au=v_(f.author),mob='الج
   const house=[HOUSE.name,HOUSE.addr,'هاتف/واتساب: '+ph(HOUSE.phone)];
   const author=k==='print'?[au,mob,'البريد: '+v_(f.email),`السجل المدني: ${v_(f.civil)} · الجنسية: ${v_(f.nat)}`]:[au,mob];
   const parties=k==='print'?party('الطرف الأول (الناشر)',house)+party('الطرف الثاني (الكاتب/المؤلف)',author):party('الطرف الأول (المؤلف)',author)+party('الطرف الثاني',house);
-  const info=k==='sale'?`<div class="d-info"><p>اسم الكتاب: <b>${v_(f.book)}</b></p><p>نسبة الدار: <b>${esc(f.share||'40')}%</b> من قيمة البيع</p><p>عدد النسخ: <b>${v_(f.copies)}</b></p></div>`
+  const info=k==='sale'?`<div class="d-info"><p>اسم الكتاب: <b>${v_(f.book)}</b></p><p>سعر بيع الكتاب: <b>${v_(f.price)} ${RS()}</b></p><p>نسبة الدار: <b>${esc(f.share||'40')}%</b> من قيمة البيع</p><p>عدد النسخ: <b>${v_(f.copies)}</b></p></div>`
    :k==='permit'?`<p class="d-intro">نظراً لرغبة الطرف الأول في استخراج الفسح الإعلامي للكتاب المذكور أدناه، تم الاتفاق على إرسال الكتاب بصيغة PDF.</p><div class="d-info"><p>اسم الكتاب: <b>${v_(f.book)}</b></p><p>تأليف: ${v_(f.by||f.author)}</p></div>`
    :`<p class="d-intro">على طباعة وتوزيع كتاب: <b>${v_(f.book)}</b> حسب البيانات التالية:</p><div class="d-info"><p>سعر طباعة الكتاب: <b>${v_(f.price)} ${RS()}</b></p><p>الكمية: <b>${v_(f.copies)} نسخة</b></p><p>المقاس: ${v_(f.size)}</p><p>نوع الورق الداخلي: ${v_(f.paper)}</p><p>الغلاف: ${v_(f.coverp)}</p><p>سعر البيع للنسخة: ${v_(f.sell)}</p></div>`;
   const stamp=c.stamp!==false&&D.config.stamp?.img?`<img class="d-stamp" src="${esc(D.config.stamp.img)}" alt="ختم الدار">`:'<div class="d-nostamp"></div>';
